@@ -17,9 +17,6 @@ export default class ExamplePlugin extends Plugin {
 			(source, el, ctx) => {
 				const { start, current, end } = parseSource(source);
 
-				const container = el.createEl("div");
-				container.classList.add("container");
-
 				const percentage = Math.min(
 					100,
 					Math.max(
@@ -28,13 +25,27 @@ export default class ExamplePlugin extends Plugin {
 					)
 				);
 
+				el.style.display = "flex";
+				el.style.alignItems = "center";
+				el.style.gap = "1rem";
+				el.classList.add("text");
+
+				const lTextNode = el.createEl("span");
+				lTextNode.textContent = `${start}`;
+
+				const container = el.createEl("div");
+				container.classList.add("container");
+
 				const innerContainer = container.createEl("div");
 				innerContainer.classList.add("innerContainer");
 				innerContainer.style.width = `${percentage}%`;
 
 				const textNode = container.createEl("span");
-				textNode.textContent = `${percentage}%`;
+				textNode.textContent = `${current} / ${percentage}%`;
 				textNode.classList.add("textNode");
+
+				const rTextNode = el.createEl("span");
+				rTextNode.textContent = `${end}`;
 			}
 		);
 	}

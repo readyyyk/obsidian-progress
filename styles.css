@@ -13,9 +13,12 @@
     background: black;
 }
 
-.textNode {
-    font-size: 28px;
+.text {
+    font-size: 20px;
     color: #ffffff;
+}
+
+.textNode {
     position: absolute;
     left: 50%;
     top: 50%;
