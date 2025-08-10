@@ -1,12 +1,41 @@
+import { getWeek, endOfYear, startOfYear, differenceInWeeks } from "date-fns";
 import { Plugin } from "obsidian";
+
+const knownTemplates: Record<string, () => string> = {
+	"{week}": () => getWeek(new Date()).toString(),
+	// "{max_week}": () =>
+	// 	differenceInWeeks(
+	// 		endOfYear(new Date()),
+	// 		startOfYear(new Date())
+	// 	).toString(),
+} as const;
+
+const getEvaled = (s: string): number => {
+	for (const [template, fn] of Object.entries(knownTemplates)) {
+		let index = s.search(template);
+		while (index !== -1) {
+			s = s.replace(template, fn());
+			index = s.search(template);
+		}
+	}
+
+	if (!s.startsWith("eval_")) {
+		return parseFloat(s);
+	}
+
+	s = s.replace("eval_", "");
+
+	return eval(s);
+};
 
 const parseSource = (
 	s: string
 ): { start: number; current: number; end: number } => {
 	const [start, current, end] = s
-		.split(",")
+		.split("#")
 		.map((s) => s.trim())
-		.map(parseFloat);
+		.map(getEvaled);
+
 	return { start, current, end };
 };
 
